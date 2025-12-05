@@ -50,7 +50,7 @@ open class SharedPreferencesCookieStore(
 
             super.add(uri, cookie)
             val index = getEffectiveURI(uri)
-            val cookies = uriIndex[index] ?: return@synchronized
+            val cookies = uriIndex[index].toList() ?: return@synchronized
 
             val internalCookies = cookies.map {
                 InternalCookie(it).apply {
